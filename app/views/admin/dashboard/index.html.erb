@@ -1,2 +1,24 @@
-<h1>Admin::Dashboard#index</h1>
-<p>Find me in app/views/admin/dashboard/index.html.erb</p>
+<h1>Admin Portal</h1>
+
+<h3>User Management</h3>
+<table border="1">
+<thead>
+    <tr>
+    <th>Email</th>
+    <th>Role</th>
+    <th>Joined Date</th>
+    </tr>
+</thead>
+<tbody>
+    <% @users.each do |user| %>
+    <tr>
+        <td><%= user.email %></td>
+        <td><%= user.role.humanize %></td>
+        <td><%= user.created_at.strftime("%B %d, %Y") %></td>
+    </tr>
+    <% end %>
+</tbody>
+</table>
+
+<br>
+<%= link_to "Back to Home", root_path %>
