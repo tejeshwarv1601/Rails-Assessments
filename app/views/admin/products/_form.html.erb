@@ -1,0 +1,13 @@
+<%= form_with(model: [:admin, @store, product]) do |form| %>
+<div>
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+</div>
+
+<div>
+    <%= form.label :price %>
+    <%= form.number_field :price, step: 0.01 %>
+</div>
+
+<%= form.submit "Save Product" %>
+<% end %>

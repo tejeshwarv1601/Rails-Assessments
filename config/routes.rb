@@ -1,5 +1,11 @@
 Rails.application.routes.draw do
   namespace :admin do
+    get "products/index"
+    get "products/new"
+    get "products/create"
+    get "products/edit"
+    get "products/update"
+    get "products/destroy"
     get "stores/index"
     get "stores/show"
     get "stores/new"
@@ -14,7 +20,9 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get "dashboard", to: "dashboard#index"
-    resources :stores
+    resources :stores do
+      resources :products
+    end
   end
 
 end
