@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_19_043407) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_19_045712) do
   create_table "delivery_details", force: :cascade do |t|
     t.text "address"
     t.datetime "created_at", null: false
@@ -32,8 +32,8 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_19_043407) do
 
   create_table "orders", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.integer "status"
-    t.decimal "total_price"
+    t.integer "status", null: false
+    t.decimal "total_price", null: false
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.index ["user_id"], name: "index_orders_on_user_id"
@@ -41,27 +41,28 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_19_043407) do
 
   create_table "products", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "name"
-    t.decimal "price"
+    t.string "name", null: false
+    t.decimal "price", null: false
     t.integer "store_id", null: false
     t.datetime "updated_at", null: false
     t.index ["store_id"], name: "index_products_on_store_id"
   end
 
   create_table "stores", force: :cascade do |t|
-    t.text "address"
+    t.text "address", null: false
     t.string "contact"
     t.datetime "created_at", null: false
-    t.string "name"
+    t.string "name", null: false
     t.datetime "updated_at", null: false
   end
 
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "email"
-    t.string "password_digest"
+    t.string "email", null: false
+    t.string "password_digest", null: false
     t.integer "role"
     t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
   end
 
   add_foreign_key "delivery_details", "orders"
