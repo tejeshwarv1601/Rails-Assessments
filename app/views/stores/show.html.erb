@@ -1,0 +1,28 @@
+<h1><%= @store.name %> - Menu</h1>
+
+<table border="1">
+<thead>
+    <tr>
+    <th>Product</th>
+    <th>Price</th>
+    <th>Action</th>
+    </tr>
+</thead>
+<tbody>
+    <% @products.each do |product| %>
+    <tr>
+        <td><%= product.name %></td>
+        <td><%= number_to_currency(product.price) %></td>
+        <td>
+        <%= button_to "Order Now", store_orders_path(@store),
+                        params: { product_id: product.id },
+                        method: :post,
+                        data: { turbo_confirm: "Confirm order for #{product.name}?" } %>
+        </td>
+    </tr>
+    <% end %>
+</tbody>
+</table>
+
+<br>
+<%= link_to "Back to All Stores", stores_path %>

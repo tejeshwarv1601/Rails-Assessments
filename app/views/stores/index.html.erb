@@ -1,0 +1,10 @@
+<h1>Available Stores</h1>
+<div class="store-grid">
+<% @stores.each do |store| %>
+    <div style="border: 1px solid #ddd; padding: 10px; margin-bottom: 10px;">
+    <h3><%= store.name %></h3>
+    <p><%= store.address %></p>
+    <%= link_to "View Products", store_path(store) %>
+    </div>
+<% end %>
+</div>
