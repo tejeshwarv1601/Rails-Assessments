@@ -1,2 +1,10 @@
-<h1>Admin::Stores#edit</h1>
-<p>Find me in app/views/admin/stores/edit.html.erb</p>
+<h1>Edit Store: <%= @store.name %></h1>
+
+<%# This reuses the form partial we created for the "New Store" page %>
+<%= render "form", store: @store%>
+
+<br>
+<div style="margin-top:15px;">
+    <%= link_to "Show Store Details", admin_store_path(@store)%>|
+    <%= link_to "Back to Stores List",admin_stores_path%>
+</div>

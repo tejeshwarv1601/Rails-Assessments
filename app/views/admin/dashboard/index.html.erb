@@ -1,8 +1,18 @@
 <h1>Admin Portal</h1>
 
+<div style="margin-bottom: 30px; border: 1px solid #ddd; padding: 15px; border-radius: 5px;">
+<h2>System Overview</h2>
+<p><strong>Total Users:</strong> <%= @users.count %></p>
+<p><strong>Active Stores:</strong> <%= @stores.count %></p>
+<p><strong>Total Orders Placed:</strong> <%= @orders.count %></p>
+<%= link_to "Manage Stores & Products", admin_stores_path, style: "font-weight: bold; color: blue;" %>
+</div>
+
+<hr>
+
 <h3>User Management</h3>
-<table border="1">
-<thead>
+<table border="1" style="width: 100%; text-align: left; border-collapse: collapse; margin-bottom: 30px;">
+<thead style="background-color: #f2f2f2;">
     <tr>
     <th>Email</th>
     <th>Role</th>
@@ -20,5 +30,37 @@
 </tbody>
 </table>
 
+<hr>
+
+<h3>Global Order History</h3>
+<table border="1" style="width: 100%; text-align: left; border-collapse: collapse;">
+<thead style="background-color: #f2f2f2;">
+    <tr>
+    <th>Order ID</th>
+    <th>Customer Email</th>
+    <th>Total Price</th>
+    <th>Status</th>
+    <th>Placed On</th>
+    </tr>
+</thead>
+<tbody>
+    <% if @orders.any? %>
+    <% @orders.each do |order| %>
+        <tr>
+        <td>#<%= order.id %></td>
+        <td><%= order.user.email %></td>
+        <td><%= number_to_currency(order.total_price) %></td>
+        <td><span style="padding: 2px 5px; background: #eee;"><%= order.status.humanize %></span></td>
+        <td><%= order.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+        </tr>
+    <% end %>
+    <% else %>
+    <tr>
+        <td colspan="5" style="text-align: center; padding: 10px;">No orders have been placed yet.</td>
+    </tr>
+    <% end %>
+</tbody>
+</table>
+
 <br>
-<%= link_to "Back to Home", root_path %>
+<%= link_to "Back to Home Page", root_path %>
