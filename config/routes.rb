@@ -10,6 +10,8 @@ Rails.application.routes.draw do
   end
 
   resources :stores, only: [:index, :show] do
-    resources :orders, only: [:index, :create]
+    resources :orders, only: [ :create]
   end
+
+  resources :orders, only: [:index]
 end
